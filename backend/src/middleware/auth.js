@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'class_score_secret_key_2024';
+const JWT_SECRET = process.env.JWT_SECRET || 'change-me-to-a-random-secret';
 
 /**
  * 验证后台管理员 JWT，用于需要登录的接口

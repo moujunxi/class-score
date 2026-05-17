@@ -12,11 +12,12 @@ async function initAdmin() {
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
     `);
-    const [rows] = await conn.query("SELECT 1 FROM admin WHERE username = 'admin' LIMIT 1");
+    const [rows] = await conn.query("SELECT 1 FROM admin WHERE username = ? LIMIT 1", [process.env.ADMIN_USER || 'admin']);
     if (rows.length === 0) {
-      const hash = await bcrypt.hash('123456', 10);
-      await conn.query('INSERT INTO admin (username, password) VALUES (?, ?)', ['admin', hash]);
-      console.log('已创建默认管理员账号: admin / 123456');
+      const defaultPwd = process.env.ADMIN_PASSWORD || 'changeme';
+      const hash = await bcrypt.hash(defaultPwd, 10);
+      await conn.query('INSERT INTO admin (username, password) VALUES (?, ?)', [process.env.ADMIN_USER || 'admin', hash]);
+      console.log(`已创建默认管理员账号: ${process.env.ADMIN_USER || 'admin'} / ${defaultPwd}`);
     }
   } finally {
     conn.release();

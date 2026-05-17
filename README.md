@@ -15,7 +15,7 @@ Node.js + Express + MySQL 后端，提供学生管理、操行分记录、排名
 - `JWT_SECRET`：登录 Token 密钥
 - `PORT`：服务端口，默认 3000
 
-首次启动时会自动创建 `admin` 表并插入默认管理员：**admin / 123456**。
+首次启动时会自动创建 `admin` 表并插入默认管理员（详见 `.env.example`，请修改 `.env` 中的 `JWT_SECRET` 后启动）。
 
 ## 安装与运行
 
@@ -58,7 +58,7 @@ npm start      # 生产
 ```json
 {
   "username": "admin",
-  "password": "123456"
+  "password": "your_password"
 }
 ```
 

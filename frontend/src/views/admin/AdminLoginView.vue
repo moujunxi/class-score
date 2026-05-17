@@ -10,8 +10,8 @@ const router = useRouter()
 const auth = useAuthStore()
 
 const form = ref({
-  username: 'admin',
-  password: '123456',
+  username: '',
+  password: '',
 })
 const loading = ref(false)
 
